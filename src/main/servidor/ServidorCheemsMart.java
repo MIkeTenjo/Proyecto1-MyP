@@ -5,9 +5,9 @@ import java.rmi.server.UnicastRemoteObject;
 import java.util.UUID;
 
 import CheemsMart;
-import componente.servicios.Catalogo;
 import modelo.Cliente;
 import sistema.Sistema;
+import sistema.componente.servicios.Catalogo;
 
 public class ServidorCheemsMart extends UnicastRemoteObject implements CheemsMart{
 

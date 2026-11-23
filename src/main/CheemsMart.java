@@ -3,8 +3,8 @@ import java.rmi.Remote;
 import java.rmi.RemoteException;
 import java.util.UUID;
 
-import componente.servicios.Catalogo;
 import modelo.Cliente;
+import sistema.componente.servicios.Catalogo;
 
 public interface CheemsMart extends Remote {
 

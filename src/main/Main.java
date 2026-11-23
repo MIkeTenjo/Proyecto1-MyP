@@ -3,9 +3,9 @@ import java.rmi.registry.LocateRegistry;
 import java.util.Locale;
 import java.util.Scanner;
 
-import componente.servicios.Catalogo;
 import modelo.Cliente;
 import servidor.ServidorCheemsMart;
+import sistema.componente.servicios.Catalogo;
 
 public class Main {
 

@@ -7,22 +7,22 @@ package modelo;
  */
 public enum Departamento {
 
-    ELECTRONICA("Electrónica", "0157"),
-    ROPA_Y_MODA("Ropa y Moda", "0347"),
-    CALZADO("Calzado", "7456"),
-    HOGAR_Y_MUEBLES("Hogar y Muebles", "1331"),
-    ALIMENTOS_Y_BEBIDAS("Alimentos y Bebidas", "9876"),
-    BELLEZA_Y_CUIDADO_PERSONAL("Belleza y Cuidado Personal", "4567"),
-    DEPORTES("Deportes", "1010"),
-    JUGUETERIA("Juguetería", "7771"),
-    AUTOMOTRIZ("Automotriz", "1478"),
-    PAPELERIA_Y_OFICINA("Papelería y Oficina", "5555"),
-    MASCOTAS("Mascotas", "2684"),
-    SALUD_Y_BIENESTAS("Salud y Bienestar", "0001"),
-    VIDEOJUEGOS("Videojuegos", "9999"),
-    LIBROS_Y_REVISTAS("Libros y Revistas", "0880"),
-    JARDINERIA("Jardinería", "1117"),
-    OTROS("Otros", "0000");
+    ELECTRONICA("Electrónica", "01"),
+    ROPA_Y_MODA("Ropa y Moda", "02"),
+    CALZADO("Calzado", "03"),
+    HOGAR_Y_MUEBLES("Hogar y Muebles", "04"),
+    ALIMENTOS_Y_BEBIDAS("Alimentos y Bebidas", "05"),
+    BELLEZA_Y_CUIDADO_PERSONAL("Belleza y Cuidado Personal", "06"),
+    DEPORTES("Deportes", "07"),
+    JUGUETERIA("Juguetería", "08"),
+    AUTOMOTRIZ("Automotriz", "09"),
+    PAPELERIA_Y_OFICINA("Papelería y Oficina", "10"),
+    MASCOTAS("Mascotas", "11"),
+    SALUD_Y_BIENESTAS("Salud y Bienestar", "12"),
+    VIDEOJUEGOS("Videojuegos", "13"),
+    LIBROS_Y_REVISTAS("Libros y Revistas", "14"),
+    JARDINERIA("Jardinería", "15"),
+    OTROS("Otros", "16");
 
     private final String nombre;
 
