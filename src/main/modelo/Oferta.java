@@ -4,6 +4,9 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
@@ -18,6 +21,7 @@ public class Oferta implements Serializable {
     private final BigDecimal porcentajeDescuento;
     private final Set<String> codigosProductosAplicables;
     private final int cantidadMinimaRequerida;
+    private final Map<String, Integer> cantidadesPorProducto;
     private final LocalDateTime fechaInicio;
     private final LocalDateTime fechaFin;
 
@@ -59,6 +63,53 @@ public class Oferta implements Serializable {
         this.cantidadMinimaRequerida = cantidadMinimaRequerida;
         this.fechaInicio = fechaInicio;
         this.fechaFin = fechaFin;
+
+        // Cada producto usa la misma cantidadMinimaRequerida
+        Map<String, Integer> mapa = new HashMap<>();
+        for (String codigo : this.codigosProductosAplicables) {
+            mapa.put(codigo, cantidadMinimaRequerida);
+        }
+        this.cantidadesPorProducto = Collections.unmodifiableMap(mapa);
+    }
+
+    public Oferta(String idOferta,
+              TipoOferta tipo,
+              String descripcion,
+              BigDecimal porcentajeDescuento,
+              Map<String, Integer> cantidadesPorProducto,
+              LocalDateTime fechaInicio,
+              LocalDateTime fechaFin) {
+        if (idOferta == null || idOferta.isBlank()) {
+            throw new IllegalArgumentException("El ID de la oferta no puede estar vacío.");
+        }
+        if (tipo == null || descripcion == null || porcentajeDescuento == null 
+                || fechaInicio == null || fechaFin == null) {
+            throw new IllegalArgumentException("Los campos obligatorios no pueden ser nulos.");
+        }
+        if (porcentajeDescuento.compareTo(BigDecimal.ZERO) < 0 
+                || porcentajeDescuento.compareTo(CIEN) > 0) {
+            throw new IllegalArgumentException("El porcentaje de descuento debe estar entre 0 y 100.");
+        } 
+        if (fechaFin.isBefore(fechaInicio)) {
+            throw new IllegalArgumentException("La fecha de fin no puede ser anterior a la fecha de inicio.");
+        }
+        if (cantidadesPorProducto == null || cantidadesPorProducto.isEmpty()) {
+            throw new IllegalArgumentException("El combo debe especificar al menos un producto y su cantidad.");
+        }
+        this.idOferta = idOferta;
+        this.tipo = tipo;
+        this.descripcion = descripcion;
+        this.porcentajeDescuento = porcentajeDescuento;
+        this.codigosProductosAplicables = Set.copyOf(cantidadesPorProducto.keySet());
+        this.cantidadesPorProducto = Map.copyOf(cantidadesPorProducto);
+        this.cantidadMinimaRequerida = 1;
+        this.fechaInicio = fechaInicio;
+        this.fechaFin = fechaFin;
+    }
+
+    // Método de consulta para saber cuánto pide la oferta de un producto específico
+    public int getCantidadRequeridaPara(String codigoBarras) {
+        return cantidadesPorProducto.getOrDefault(codigoBarras, cantidadMinimaRequerida);
     }
 
     // --- Métodos de dominio (lógica propia de la oferta) ---

@@ -1,12 +1,13 @@
 package modelo;
 
 import java.io.Serializable;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Collections;
 
 /**
- * Representa el carrito de compras del cliente. 
+ * Representa el carrito de compras del cliente.
  * Funciona como un DTO (Data Transfer Object) ligero para viajar por la red.
  */
 public class Carrito implements Serializable {
@@ -26,7 +27,6 @@ public class Carrito implements Serializable {
     }
 
     public Map<String, Integer> getArticulos() {
-        // Retorna vista inmodificable para proteger los datos en tránsito
         return Collections.unmodifiableMap(articulos);
     }
 
@@ -37,5 +37,29 @@ public class Carrito implements Serializable {
 
     public void removerArticulo(String codigoBarras) {
         articulos.remove(codigoBarras);
+    }
+
+    // --- Métodos de consulta encapsulados ---
+
+    public boolean estaVacio() {
+        return articulos.isEmpty();
+    }
+
+    public int getCantidadDe(String codigoBarras) {
+        return articulos.getOrDefault(codigoBarras, 0);
+    }
+
+    public boolean contieneArticulo(String codigoBarras) {
+        return getCantidadDe(codigoBarras) > 0;
+    }
+
+    public boolean contieneTodos(Collection<String> codigosBarras) {
+        if (codigosBarras == null || codigosBarras.isEmpty()) return false;
+        for (String codigo : codigosBarras) {
+            if (!contieneArticulo(codigo)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
